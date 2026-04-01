@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;800&display=swap');
+
+@theme {
+  --font-sans: "Silkscreen", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Press Start 2P", ui-monospace, SFMono-Regular, monospace;
+  --font-tech: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  @keyframes music-bar {
+    0%, 100% { height: 4px; }
+    50% { height: 12px; }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); clip-path: inset(44% 0 1% 0); }
+    10% { transform: translate(-5px, -2px); clip-path: inset(10% 0 58% 0); }
+    20% { transform: translate(5px, 2px); clip-path: inset(67% 0 34% 0); }
+    30% { transform: translate(-5px, -2px); clip-path: inset(30% 0 43% 0); }
+    40% { transform: translate(5px, 2px); clip-path: inset(80% 0 13% 0); }
+    50% { transform: translate(-5px, -2px); clip-path: inset(10% 0 58% 0); }
+    60% { transform: translate(5px, 2px); clip-path: inset(67% 0 34% 0); }
+    70% { transform: translate(-5px, -2px); clip-path: inset(30% 0 43% 0); }
+    80% { transform: translate(5px, 2px); clip-path: inset(80% 0 13% 0); }
+    90% { transform: translate(-5px, -2px); clip-path: inset(10% 0 58% 0); }
+    100% { transform: translate(0); clip-path: inset(44% 0 1% 0); }
+  }
+
+  @keyframes tearing {
+    0% { transform: translateX(0); }
+    5% { transform: translateX(-10px); }
+    10% { transform: translateX(10px); }
+    15% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes static-noise {
+    0% { opacity: 0.1; transform: translate(0, 0); }
+    10% { opacity: 0.15; transform: translate(-5%, -5%); }
+    20% { opacity: 0.1; transform: translate(5%, 5%); }
+    30% { opacity: 0.2; transform: translate(-5%, 5%); }
+    40% { opacity: 0.1; transform: translate(5%, -5%); }
+    50% { opacity: 0.15; transform: translate(-5%, -5%); }
+    60% { opacity: 0.1; transform: translate(5%, 5%); }
+    70% { opacity: 0.2; transform: translate(-5%, 5%); }
+    80% { opacity: 0.1; transform: translate(5%, -5%); }
+    90% { opacity: 0.15; transform: translate(-5%, -5%); }
+    100% { opacity: 0.1; transform: translate(0, 0); }
+  }
+
+  .animate-glitch {
+    animation: glitch 2s infinite linear alternate-reverse;
+  }
+
+  .animate-tearing {
+    animation: tearing 4s infinite linear;
+  }
+
+  .static-overlay::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: 0.1;
+    z-index: 9999;
+    pointer-events: none;
+    animation: static-noise 0.2s infinite;
+  }
+}
